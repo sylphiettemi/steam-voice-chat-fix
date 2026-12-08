@@ -29,9 +29,8 @@ When you join a voice chat, wait 15 to 20 seconds instead of leaving and joining
 
 | Command | What it does |
 |---|---|
-| `status "<steamui folder>"` | Shows whether the file is original, v1 or v2 |
-| `apply "<steamui folder>"` | Applies v2 |
-| `apply "<steamui folder>" v1` | Applies the simpler v1 |
+| `status "<steamui folder>"` | Shows whether the patch is applied |
+| `apply "<steamui folder>"` | Applies the patch |
 | `restore "<steamui folder>"` | Puts the original file back |
 
 Restart Steam after `apply` and `restore`. A Steam update can remove the patch. Run `apply` again if that happens.
@@ -40,14 +39,13 @@ Restart Steam after `apply` and `restore`. A Steam update can remove the patch. 
 
 The script edits one JavaScript file in `steamui`. It saves the original next to it as `.voicebak` and keeps the file size the same. If it does not recognise the code of your Steam version, it stops without changing anything.
 
-| | Steam | v1 | v2 |
-|---|---|---|---|
-| Asks for a new relay when there is no answer | No | After about 10 s | After 4 to 6 s |
-| Works for group chats and calls you place | - | Yes | Yes |
-| Works for calls you accept | - | No | Yes |
-| Skips relays that did not answer | - | No | For 10 minutes |
+With the patch, Steam:
 
-Both versions also fix the retry of an outgoing one-on-one call. `BackOffAndRetryInitiateVoiceChat` reads `m_bInitiatedOneOnOneCall` after `EndVoiceChatInternal` has cleared it, so the retry tries to accept a call instead of placing it again.
+- asks for a new relay after 4 to 6 seconds without an answer
+- skips relays that did not answer for the next 10 minutes
+- does this for group chats, calls you place and calls you accept
+
+The patch also fixes the retry of an outgoing one-on-one call. `BackOffAndRetryInitiateVoiceChat` reads `m_bInitiatedOneOnOneCall` after `EndVoiceChatInternal` has cleared it, so the retry tries to accept a call instead of placing it again.
 
 To make room, the script shortens some of Steam's voice log messages.
 
